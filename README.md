@@ -1,25 +1,26 @@
 # SoundFlow
 
-SoundFlow is an early public-facing website starter for an independent music release-preparation platform.
+SoundFlow is a static, responsive preview for an independent music release-preparation platform.
 
 ## Current scope
-- Responsive Midnight Blue / Electric Blue public website.
-- Informational Artist and Record Label platform sections.
-- Informational Free and Premium plan concepts.
-- Login area is intentionally non-functional until secure authentication is configured.
-- Public registration, payments, audio uploads, store delivery, analytics, payouts and Content ID are not enabled.
+- Midnight Blue and Electric Blue public website
+- Artist, record label, workflow and plan sections
+- Artist, label and admin dashboard interface previews
+- Release status preview: Draft, Under Review, Approved, Rejected, Delivered and Live
+- Catalog, roster, support ticket and notification interface concepts
+- Responsive desktop, tablet and mobile navigation and layouts
+
+## Not connected
+- Authentication and public registration
+- Password collection or account management
+- Payments and checkout
+- Personal-data storage
+- Audio uploads
+- Store or streaming-platform delivery
+- Earnings, payout, analytics or audience statistics
 
 ## Run locally
 Open `index.html` in a browser. No build tools or package installation are required.
 
 ## Publish with GitHub Pages
-1. Keep this repository private while it is being reviewed with a parent/guardian.
-2. In the repository, open **Settings → Pages**.
-3. Choose **Deploy from a branch**.
-4. Select `main` and `/ (root)`, then save.
-5. Only enable public GitHub Pages publishing after guardian review of privacy, security, legal notices and account settings.
-
-Note: GitHub Pages hosts static files only. It does not provide secure user accounts, private dashboards, a database, payments or music distribution. Those require separate backend services and security review.
-
-## Important
-This starter is a frontend only. Do not collect real passwords, payment information, artist personal data or unreleased audio through it. Do not describe SoundFlow as an operational music distributor until real authorized distribution partnerships and systems exist.
+Keep this repository private until privacy, security and legal details have been reviewed. If publishing, deploy `main` or the feature branch through **Settings → Pages** using a static branch source. The static host cannot provide private authentication or a database.
