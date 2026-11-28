@@ -23,4 +23,9 @@ SoundFlow is a static, responsive preview for an independent music release-prepa
 Open `index.html` in a browser. No build tools or package installation are required.
 
 ## Publish with GitHub Pages
-Keep this repository private until privacy, security and legal details have been reviewed. If publishing, deploy `main` or the feature branch through **Settings → Pages** using a static branch source. The static host cannot provide private authentication or a database.
+
+This repository is public. Do not commit passwords, API keys, access tokens, personal information, payment details, unreleased audio or other confidential data.
+
+Review all public content with a parent or guardian before publishing.
+
+GitHub Pages hosts static website files only. It does not provide secure authentication, a private database, payment processing or music distribution services.
