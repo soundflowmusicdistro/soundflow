@@ -1,143 +1,157 @@
 (() => {
   'use strict';
 
-  const toggle = document.getElementById('menuToggle');
-  const nav = document.getElementById('mainNav');
+  const menuButton = document.getElementById('menuToggle');
+  const navigation = document.getElementById('mainNav');
+  const mobileNavigation = window.matchMedia('(max-width: 850px)');
 
-  if (toggle && nav) {
-    toggle.setAttribute('aria-controls', nav.id);
-    nav.setAttribute('aria-label', 'Main navigation');
+  if (menuButton && navigation) {
+    const navigationLinks = Array.from(navigation.querySelectorAll('a'));
 
-    const closeNavigation = ({ returnFocus = false } = {}) => {
-      nav.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('aria-label', 'Open navigation');
-      if (returnFocus) toggle.focus();
+    const setNavigationOpen = (open, { returnFocus = false } = {}) => {
+      const shouldOpen = Boolean(open && mobileNavigation.matches);
+      navigation.classList.toggle('open', shouldOpen);
+      menuButton.setAttribute('aria-expanded', String(shouldOpen));
+      menuButton.setAttribute('aria-label', shouldOpen ? 'Close navigation' : 'Open navigation');
+      if (returnFocus) menuButton.focus();
     };
 
-    toggle.addEventListener('click', () => {
-      const isOpen = toggle.getAttribute('aria-expanded') !== 'true';
-      nav.classList.toggle('open', isOpen);
-      toggle.setAttribute('aria-expanded', String(isOpen));
-      toggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+    menuButton.addEventListener('click', () => {
+      setNavigationOpen(menuButton.getAttribute('aria-expanded') !== 'true');
     });
 
-    nav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => closeNavigation());
+    navigationLinks.forEach((link) => {
+      link.addEventListener('click', () => setNavigationOpen(false));
     });
 
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-        closeNavigation({ returnFocus: true });
+      if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+        setNavigationOpen(false, { returnFocus: true });
       }
     });
 
-    window.addEventListener('resize', () => {
-      if (window.matchMedia('(min-width: 851px)').matches) closeNavigation();
+    document.addEventListener('click', (event) => {
+      if (menuButton.getAttribute('aria-expanded') !== 'true') return;
+      if (!navigation.contains(event.target) && !menuButton.contains(event.target)) {
+        setNavigationOpen(false);
+      }
     });
+
+    const syncNavigationToViewport = () => {
+      if (!mobileNavigation.matches) setNavigationOpen(false);
+    };
+
+    if (typeof mobileNavigation.addEventListener === 'function') {
+      mobileNavigation.addEventListener('change', syncNavigationToViewport);
+    } else {
+      // Older Safari fallback.
+      mobileNavigation.addListener(syncNavigationToViewport);
+    }
   }
 
   const year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
 
+  // Dashboard tabs use automatic activation with the standard arrow/Home/End keys.
   const tabs = Array.from(document.querySelectorAll('.dashboard-tabs [data-dashboard]'));
   const panels = Array.from(document.querySelectorAll('.dashboard-panel[data-panel]'));
 
   if (tabs.length && panels.length) {
     const panelFor = (tab) => panels.find((panel) => panel.dataset.panel === tab.dataset.dashboard);
-    const enabledTabs = tabs.filter(panelFor);
+    const enabledTabs = tabs.filter((tab) => panelFor(tab));
+    const tablist = enabledTabs[0] && enabledTabs[0].closest('[role="tablist"]');
 
-    if (enabledTabs.length) {
-      const activateTab = (tab, moveFocus = false) => {
-        const selectedPanel = panelFor(tab);
-        if (!selectedPanel) return;
+    const activateTab = (selectedTab, moveFocus = false) => {
+      if (!selectedTab || !panelFor(selectedTab)) return;
 
-        enabledTabs.forEach((item) => {
-          const selected = item === tab;
-          item.classList.toggle('active', selected);
-          item.setAttribute('role', 'tab');
-          item.setAttribute('aria-selected', String(selected));
-          item.tabIndex = selected ? 0 : -1;
-
-          const panel = panelFor(item);
-          if (panel) {
-            if (!panel.id) panel.id = `${item.dataset.dashboard}-dashboard`;
-            item.setAttribute('aria-controls', panel.id);
-            panel.setAttribute('role', 'tabpanel');
-            panel.setAttribute('aria-labelledby', item.id);
-            panel.hidden = !selected;
-            panel.classList.toggle('active', selected);
-            if (!panel.hasAttribute('tabindex')) panel.tabIndex = 0;
-          }
-        });
-
-        if (!tab.id) tab.id = `${tab.dataset.dashboard}-dashboard-tab`;
-        selectedPanel.setAttribute('aria-labelledby', tab.id);
-        if (moveFocus) tab.focus();
-      };
-
-      const tablist = enabledTabs[0].closest('[role="tablist"]');
-      if (tablist) tablist.setAttribute('aria-orientation', 'horizontal');
-
-      enabledTabs.forEach((tab, index) => {
-        tab.setAttribute('role', 'tab');
-        if (!tab.id) tab.id = `${tab.dataset.dashboard}-dashboard-tab`;
-        tab.addEventListener('click', () => activateTab(tab));
-        tab.addEventListener('keydown', (event) => {
-          let nextIndex;
-          switch (event.key) {
-            case 'ArrowRight':
-              nextIndex = (index + 1) % enabledTabs.length;
-              break;
-            case 'ArrowLeft':
-              nextIndex = (index - 1 + enabledTabs.length) % enabledTabs.length;
-              break;
-            case 'Home':
-              nextIndex = 0;
-              break;
-            case 'End':
-              nextIndex = enabledTabs.length - 1;
-              break;
-            default:
-              return;
-          }
-          event.preventDefault();
-          activateTab(enabledTabs[nextIndex], true);
-        });
+      enabledTabs.forEach((tab) => {
+        const selected = tab === selectedTab;
+        const panel = panelFor(tab);
+        tab.classList.toggle('active', selected);
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        panel.hidden = !selected;
+        panel.classList.toggle('active', selected);
       });
 
-      const initialTab = enabledTabs.find((tab) => tab.getAttribute('aria-selected') === 'true')
-        || enabledTabs.find((tab) => tab.classList.contains('active'))
-        || enabledTabs[0];
-      if (initialTab) activateTab(initialTab);
-    }
+      if (moveFocus) selectedTab.focus();
+    };
+
+    if (tablist) tablist.setAttribute('aria-orientation', 'horizontal');
+
+    enabledTabs.forEach((tab) => {
+      tab.addEventListener('click', () => activateTab(tab));
+      tab.addEventListener('keydown', (event) => {
+        const currentIndex = enabledTabs.indexOf(tab);
+        let nextIndex;
+
+        switch (event.key) {
+          case 'ArrowRight':
+            nextIndex = (currentIndex + 1) % enabledTabs.length;
+            break;
+          case 'ArrowLeft':
+            nextIndex = (currentIndex - 1 + enabledTabs.length) % enabledTabs.length;
+            break;
+          case 'Home':
+            nextIndex = 0;
+            break;
+          case 'End':
+            nextIndex = enabledTabs.length - 1;
+            break;
+          default:
+            return;
+        }
+
+        event.preventDefault();
+        activateTab(enabledTabs[nextIndex], true);
+      });
+    });
+
+    const initialTab = enabledTabs.find((tab) => tab.getAttribute('aria-selected') === 'true')
+      || enabledTabs.find((tab) => tab.classList.contains('active'))
+      || enabledTabs[0];
+    activateTab(initialTab);
   }
 
-  // Keep keyboard focus obvious without overriding the site's pointer styling.
-  const focusStyles = document.createElement('style');
-  focusStyles.textContent = `
-    a:focus-visible, button:focus-visible, [role="tab"]:focus-visible {
-      outline: 3px solid #49c8ff;
-      outline-offset: 3px;
-    }
-    .dashboard-tabs [role="tab"]:focus-visible { outline-offset: 4px; }
-    [hidden] { display: none !important; }
-    .muted, small, .hero-note, .status-dot { color: #c0cce0; }
-    @media (max-width: 420px) {
-      .dashboard-panel, .dash-main, .dash-card, .table-wrap { min-width: 0; max-width: 100%; }
-      .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-      .table-wrap table { min-width: 36rem; }
-      .nav a, .button { max-width: 100%; }
-      .hero-actions .button { white-space: normal; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-  `;
-  document.head.appendChild(focusStyles);
+  // This local filter only changes which fictional sample rows are visible.
+  const releaseFilter = document.getElementById('releaseFilter');
+  const releaseRows = Array.from(document.querySelectorAll('#releaseRows tr[data-status]'));
+  const releaseEmpty = document.getElementById('releaseEmpty');
+
+  if (releaseFilter && releaseRows.length) {
+    const updateReleaseRows = () => {
+      const filter = releaseFilter.value;
+      let visibleCount = 0;
+
+      releaseRows.forEach((row) => {
+        const visible = filter === 'all' || row.dataset.status === filter;
+        row.hidden = !visible;
+        if (visible) visibleCount += 1;
+      });
+
+      if (releaseEmpty) releaseEmpty.hidden = visibleCount > 0;
+    };
+
+    releaseFilter.addEventListener('change', updateReleaseRows);
+    updateReleaseRows();
+  }
+
+  // Preview controls give a local explanation only; they never submit or save data.
+  const toast = document.getElementById('previewToast');
+  let toastTimer;
+
+  const showPreviewNotice = (message) => {
+    if (!toast || !message) return;
+    window.clearTimeout(toastTimer);
+    toast.textContent = message;
+    toast.hidden = false;
+    toastTimer = window.setTimeout(() => {
+      toast.hidden = true;
+      toast.textContent = '';
+    }, 4200);
+  };
+
+  document.querySelectorAll('[data-notice]').forEach((control) => {
+    control.addEventListener('click', () => showPreviewNotice(control.dataset.notice));
+  });
 })();
