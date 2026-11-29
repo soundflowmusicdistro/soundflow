@@ -4,6 +4,15 @@
   const menuButton = document.getElementById('menuToggle');
   const navigation = document.getElementById('mainNav');
   const mobileNavigation = window.matchMedia('(max-width: 850px)');
+  const mainContent = document.getElementById('main');
+  const skipLink = document.querySelector('.skip-link');
+
+  if (mainContent) {
+    mainContent.tabIndex = -1;
+    if (skipLink) {
+      skipLink.addEventListener('click', () => mainContent.focus());
+    }
+  }
 
   if (menuButton && navigation) {
     const navigationLinks = Array.from(navigation.querySelectorAll('a'));
@@ -21,7 +30,20 @@
     });
 
     navigationLinks.forEach((link) => {
-      link.addEventListener('click', () => setNavigationOpen(false));
+      link.addEventListener('click', (event) => {
+        setNavigationOpen(false);
+
+        if (mobileNavigation.matches && event.detail === 0 && link.hash) {
+          const destinationId = decodeURIComponent(link.hash.slice(1));
+          const destination = document.getElementById(destinationId);
+          if (destination) {
+            if (!destination.hasAttribute('tabindex')) destination.tabIndex = -1;
+            destination.focus({ preventScroll: true });
+          } else {
+            menuButton.focus();
+          }
+        }
+      });
     });
 
     document.addEventListener('keydown', (event) => {
