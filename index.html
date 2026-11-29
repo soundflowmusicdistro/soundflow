@@ -4,93 +4,188 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07152f">
-  <meta name="description" content="SoundFlow — independent music release-preparation platform.">
-  <title>SoundFlow — Prepare your next release</title>
+  <meta name="description" content="SoundFlow is a static preview of a workspace concept for independent music release preparation.">
+  <title>SoundFlow — Your release, in rhythm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="brand" href="#home" aria-label="SoundFlow home">
-      <span class="brand-mark">S<span>F</span></span><span class="brand-name">SOUNDFLOW</span>
-    </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-    <nav class="nav" id="mainNav">
-      <a href="#artists">Artists</a><a href="#labels">Record Labels</a><a href="#how">How it works</a><a href="#plans">Plans</a>
-      <a class="nav-login" href="#access">Sign in preview</a>
-      <a class="button button-small" href="#dashboards">View interfaces <span>↗</span></a>
-    </nav>
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="SoundFlow home">
+        <span class="brand-mark" aria-hidden="true">S<span>F</span></span>
+        <span class="brand-name">SOUNDFLOW</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+      <nav class="nav" id="mainNav" aria-label="Main navigation">
+        <a href="#artists">For artists</a>
+        <a href="#labels">For labels</a>
+        <a href="#workspace">Workspace preview</a>
+        <a href="#plans">Plans</a>
+        <a class="nav-text-link" href="#preview-note">Preview only</a>
+        <a class="button button-small" href="#workspace">Explore workspace <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-glow"></div>
+  <main id="main">
+    <section class="hero section-shell" id="home" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="pulse"></span> INDEPENDENT MUSIC WORKSPACE</div>
-        <h1>Prepare every release.<br><span>Move with clarity.</span></h1>
-        <p class="hero-lede">A focused workspace for artists and record labels to organize catalog details, release workflows and review progress.</p>
-        <div class="hero-actions"><a class="button" href="#dashboards">Explore interfaces <span>↗</span></a><a class="text-link" href="#how">See how it works <span>↓</span></a></div>
-        <div class="hero-note"><span>◷</span> Preview experience — no live account or delivery services</div>
-      </div>
-      <div class="hero-visual" role="group" aria-label="SoundFlow release workspace preview">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="visual-card">
-          <div class="visual-top"><span class="mini-brand">SF</span><span>RELEASE OVERVIEW</span><span class="dots">•••</span></div>
-          <div class="visual-title">Summer Sessions</div><div class="visual-subtitle">Artist · Midnight Wave</div>
-          <div class="release-progress"><span>Release preparation</span><b>70%</b></div><div class="progress"><i></i></div>
-          <div class="visual-status"><span class="status under-review">Under Review</span><span class="status-dot">● 3 tasks remaining</span></div>
+        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> A CLEARER WAY TO PREPARE A RELEASE</p>
+        <h1 id="hero-title">Your release,<br><span>in rhythm.</span></h1>
+        <p class="hero-lede">A considered workspace concept for independent artists and labels to organize release details, review progress, and keep the next step in view.</p>
+        <div class="hero-actions">
+          <a class="button" href="#workspace">Explore the preview <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#how">How it’s imagined <span aria-hidden="true">↓</span></a>
         </div>
-        <div class="floating-chip chip-one"><span>♫</span> Artist workspace</div><div class="floating-chip chip-two"><span>▤</span> Catalog tools</div>
+        <p class="preview-notice"><span aria-hidden="true">◷</span> Static interface preview — no account, upload, or delivery services</p>
+      </div>
+      <div class="hero-art" aria-label="Illustrative release workspace preview">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-orbit orbit-a" aria-hidden="true"></div><div class="hero-orbit orbit-b" aria-hidden="true"></div>
+        <article class="hero-release-card">
+          <div class="mock-window-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>WORKSPACE CONCEPT</span><span class="mock-label">DEMO</span></div>
+          <div class="hero-release-content">
+            <div class="release-cover cover-blue" aria-hidden="true"><span>AFTER<br>HOURS</span><i>✳</i></div>
+            <div class="release-summary"><p class="overline">SAMPLE RELEASE · NOT A RECORD</p><h2>After Hours</h2><p class="muted">Midnight Wave · Single</p></div>
+          </div>
+          <div class="progress-heading"><span>Preparation checklist</span><span>Illustrative</span></div>
+          <div class="progress-track" aria-hidden="true"><span></span></div>
+          <div class="hero-card-footer"><span class="status-pill status-review"><i></i>In review</span><span class="muted">3 checklist items</span></div>
+        </article>
+        <div class="floating-label label-top"><span class="float-icon" aria-hidden="true">♫</span><span>Made for music teams</span></div>
+        <div class="floating-label label-bottom"><span class="float-icon float-icon-cyan" aria-hidden="true">↗</span><span>One next step at a time</span></div>
       </div>
     </section>
 
-    <section class="trust-strip"><span>ARTISTS</span><i></i><span>RECORD LABELS</span><i></i><span>RELEASE WORKFLOW</span><i></i><span>CATALOG ORGANIZATION</span></section>
+    <div class="capability-strip" aria-label="Preview sections">
+      <span>ARTIST WORKSPACE</span><i aria-hidden="true"></i><span>LABEL ROSTER</span><i aria-hidden="true"></i><span>RELEASE PREPARATION</span><i aria-hidden="true"></i><span>SUPPORT CONCEPTS</span>
+    </div>
 
-    <section class="section audience-section" id="artists">
-      <div class="section-heading"><div class="eyebrow">FOR ARTISTS</div><h2>Keep your music<br>work in order.</h2><p>See releases, artwork preparation and metadata review without losing the bigger picture.</p></div>
-      <div class="audience-grid">
-        <article class="feature-card"><div class="feature-symbol">♫</div><div class="feature-kicker">ARTIST DASHBOARD</div><h3>Your releases, clearly organized.</h3><p>Track preparation and review progress from one focused workspace.</p></article>
-        <article class="feature-card"><div class="feature-symbol">◇</div><div class="feature-kicker">CATALOG</div><h3>Build a consistent catalog.</h3><p>Organize release titles, artist credits and metadata details.</p></article>
-        <article class="feature-card"><div class="feature-symbol">◎</div><div class="feature-kicker">NOTIFICATIONS</div><h3>Know what needs attention.</h3><p>Surface status changes and support updates in one place.</p></article>
+    <section class="section-shell audience-section" id="artists" aria-labelledby="artists-title">
+      <div class="section-heading">
+        <p class="eyebrow">FOR INDEPENDENT ARTISTS</p>
+        <h2 id="artists-title">Make space for<br>the music.</h2>
+        <p class="section-intro">A calm overview of the release work around your next idea. Sample screens only; nothing here is connected to an account or a real catalog.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card feature-card-large"><span class="feature-icon" aria-hidden="true">♫</span><p class="overline">RELEASE WORKSPACE</p><h3>Keep the details together.</h3><p>Imagine a home for draft titles, release formats, credits, and review notes—with clear states instead of a scattered checklist.</p><a class="inline-link" href="#release-preview">See release preview <span aria-hidden="true">→</span></a></article>
+        <article class="feature-card"><span class="feature-icon feature-icon-violet" aria-hidden="true">◇</span><p class="overline">CATALOG ORGANIZATION</p><h3>A little more order.</h3><p>Concept views for keeping release information easy to scan and ready for a future workflow.</p></article>
+        <article class="feature-card"><span class="feature-icon feature-icon-teal" aria-hidden="true">◎</span><p class="overline">STATUS & SUPPORT</p><h3>Know what’s next.</h3><p>Notification and support-ticket examples show how helpful updates could fit into one workspace.</p></article>
       </div>
     </section>
 
-    <section class="section label-section" id="labels">
-      <div class="label-copy"><div class="eyebrow">FOR RECORD LABELS</div><h2>Manage the roster.<br>Guide every release.</h2><p>Label teams can coordinate artists, release queues and internal review workflows.</p></div>
-      <div class="label-preview">
-        <div class="preview-header"><span>Roster overview</span><button type="button" disabled>+ Add artist</button></div>
-        <div class="roster-row"><div class="avatar">MW</div><div><b>Midnight Wave</b><small>4 releases · 2 in review</small></div><span>Active</span></div>
-        <div class="roster-row"><div class="avatar violet">LV</div><div><b>Leona Vale</b><small>3 releases · 1 approved</small></div><span>Active</span></div>
-        <div class="roster-row"><div class="avatar teal">EK</div><div><b>Echo Kin</b><small>2 releases · Draft</small></div><span>Review</span></div>
+    <section class="section-shell label-section" id="labels" aria-labelledby="labels-title">
+      <div class="label-copy">
+        <p class="eyebrow">FOR RECORD LABELS</p>
+        <h2 id="labels-title">A clearer view<br>of the roster.</h2>
+        <p class="section-intro">A proposed label workspace for organizing artist relationships and release queues. Roster names and release details shown are fictional sample content.</p>
+        <a class="button button-secondary" href="#workspace">View label dashboard <span aria-hidden="true">↗</span></a>
+      </div>
+      <article class="roster-preview" aria-label="Fictional roster interface example">
+        <div class="roster-card-head"><div><p class="overline">ROSTER SNAPSHOT · DEMO</p><h3>Artists at a glance</h3></div><span class="demo-tag">SAMPLE</span></div>
+        <div class="roster-person"><span class="avatar avatar-blue" aria-hidden="true">MW</span><span class="person-copy"><b>Midnight Wave</b><small>Fictional artist · 2 sample releases</small></span><span class="roster-state">Draft</span></div>
+        <div class="roster-person"><span class="avatar avatar-violet" aria-hidden="true">LV</span><span class="person-copy"><b>Leona Vale</b><small>Fictional artist · 1 sample release</small></span><span class="roster-state state-review">Review</span></div>
+        <div class="roster-person"><span class="avatar avatar-teal" aria-hidden="true">EK</span><span class="person-copy"><b>Echo Kin</b><small>Fictional artist · no sample releases</small></span><span class="roster-state state-empty">—</span></div>
+        <p class="roster-footnote">Static example content only. No artists are connected to SoundFlow.</p>
+      </article>
+    </section>
+
+    <section class="workflow-section" id="how" aria-labelledby="workflow-title">
+      <div class="section-shell workflow-layout">
+        <div><p class="eyebrow">THE WORKFLOW IDEA</p><h2 id="workflow-title">From first draft<br>to ready for review.</h2><p class="section-intro">A proposed sequence—not an active distribution process. Every step below is an interface concept, not a service currently available.</p></div>
+        <ol class="workflow-steps">
+          <li><span class="step-number">01</span><div><h3>Shape the release</h3><p>Bring together the working title, format, and release notes.</p></div></li>
+          <li><span class="step-number">02</span><div><h3>Review the details</h3><p>See what may need another look before a future submission.</p></div></li>
+          <li><span class="step-number">03</span><div><h3>Keep everyone aligned</h3><p>Give artists, labels, and reviewers a shared view of progress.</p></div></li>
+        </ol>
       </div>
     </section>
 
-    <section class="workflow-section" id="how"><div class="workflow-inner"><div><div class="eyebrow">HOW IT WORKS</div><h2>From idea to<br>ready for review.</h2><p class="muted">This preview describes a simple release-preparation workflow: organize details, review progress and coordinate next steps.</p></div></div></section>
+    <section class="section-shell dashboard-section" id="workspace" aria-labelledby="workspace-title">
+      <div class="section-heading centered">
+        <p class="eyebrow">STATIC INTERFACE PREVIEW</p><h2 id="workspace-title">One concept. Three perspectives.</h2>
+        <p class="section-intro">Switch between illustrative Artist, Label, and Admin screens. All names, statuses, and counts below are sample content—not live records or statistics.</p>
+      </div>
+      <div class="dashboard-tabs" role="tablist" aria-label="Choose a dashboard preview">
+        <button class="tab active" id="artist-tab" type="button" role="tab" aria-selected="true" aria-controls="artist-panel" data-dashboard="artist">Artist</button>
+        <button class="tab" id="label-tab" type="button" role="tab" aria-selected="false" aria-controls="label-panel" data-dashboard="label" tabindex="-1">Record label</button>
+        <button class="tab" id="admin-tab" type="button" role="tab" aria-selected="false" aria-controls="admin-panel" data-dashboard="admin" tabindex="-1">Admin</button>
+      </div>
 
-    <section class="section dashboard-section" id="dashboards">
-      <div class="section-heading centered"><div class="eyebrow">INTERFACE PREVIEW</div><h2>Three views. One workflow.</h2><p>Concept dashboards demonstrate the intended experience using clearly labeled sample information.</p></div>
-      <div class="dashboard-tabs" role="tablist" aria-label="Dashboard previews"><button class="tab active" type="button" data-dashboard="artist" role="tab" aria-selected="true">Artist</button><button class="tab" type="button" data-dashboard="label" role="tab" aria-selected="false">Label</button><button class="tab" type="button" data-dashboard="admin" role="tab" aria-selected="false">Admin</button></div>
-
-      <div class="dashboard-panel active" id="artist-dashboard" data-panel="artist">
-        <aside class="dash-sidebar"><div class="dash-brand">SF</div><a class="active" href="#artist-dashboard">◫ Overview</a><a href="#release-table">♫ Releases</a><a href="#catalog-preview">▤ Catalog</a></aside>
-        <div class="dash-main"><div class="dash-heading"><div><small>ARTIST DASHBOARD</small><h3>Good afternoon</h3></div><div class="avatar">MW</div></div>
-          <div class="metric-grid"><article><small>Releases</small><b>8</b><span>Catalog items</span></article><article><small>In review</small><b>2</b><span>Pending review</span></article><article><small>Approved</small><b>4</b><span>Ready for next step</span></article></div>
-          <div class="dash-card" id="release-table"><div class="card-head"><h4>Release pipeline</h4><button type="button" disabled>New release</button></div><div class="table-wrap"><table><thead><tr><th>Release</th><th>Status</th><th>Updated</th></tr></thead><tbody><tr><td>Summer Sessions</td><td>Under Review</td><td>Today</td></tr></tbody></table></div></div>
+      <section class="dashboard-panel active" id="artist-panel" role="tabpanel" aria-labelledby="artist-tab" data-panel="artist" tabindex="0">
+        <aside class="dash-sidebar"><a class="dash-logo" href="#workspace" aria-label="SoundFlow preview"><span class="brand-mark">S<span>F</span></span></a><p class="sidebar-label">ARTIST SPACE · DEMO</p><a class="sidebar-link is-current" href="#artist-panel"><span aria-hidden="true">▦</span>Overview</a><a class="sidebar-link" href="#release-preview"><span aria-hidden="true">♫</span>Releases</a><a class="sidebar-link" href="#notifications"><span aria-hidden="true">◉</span>Updates</a><a class="sidebar-link" href="#support"><span aria-hidden="true">?</span>Support</a><div class="sidebar-preview-note">Preview workspace<br><b>Sample data only</b></div></aside>
+        <div class="dash-main">
+          <div class="dash-topline"><div><p class="overline">MONDAY, SAMPLE VIEW</p><h3>Artist overview</h3></div><span class="demo-tag">DEMO CONTENT</span></div>
+          <div class="welcome-banner"><div><p class="overline">GOOD TO SEE YOU</p><h4>Keep your next release moving.</h4><p>These cards illustrate a possible artist dashboard.</p></div><span class="welcome-mark" aria-hidden="true">✳</span></div>
+          <div class="metric-grid" aria-label="Illustrative dashboard metrics"><article class="metric-card"><span class="metric-label">Sample releases</span><b>03</b><small>Illustrative only</small></article><article class="metric-card"><span class="metric-label">Needs review</span><b>01</b><small>Sample status</small></article><article class="metric-card"><span class="metric-label">Next milestone</span><b class="metric-word">Metadata</b><small>Example checklist</small></article></div>
+          <div class="dash-card" id="release-preview">
+            <div class="card-head"><div><p class="overline">SAMPLE CATALOG</p><h4>Release pipeline</h4></div><label class="filter-label" for="releaseFilter">Filter <select id="releaseFilter" aria-label="Filter sample releases by status"><option value="all">All statuses</option><option value="draft">Draft</option><option value="review">In review</option><option value="ready">Ready for review</option></select></label></div>
+            <div class="table-wrap"><table><caption class="visually-hidden">Fictional sample release pipeline; not real release records</caption><thead><tr><th scope="col">Release</th><th scope="col">Format</th><th scope="col">Status</th><th scope="col">Next step</th></tr></thead><tbody id="releaseRows">
+              <tr data-status="review"><td><span class="release-name">After Hours</span><small>Midnight Wave · Sample</small></td><td>Single</td><td><span class="status-pill status-review"><i></i>In review</span></td><td>Check credits</td></tr>
+              <tr data-status="draft"><td><span class="release-name">Blue Sunday</span><small>Midnight Wave · Sample</small></td><td>EP</td><td><span class="status-pill status-draft"><i></i>Draft</span></td><td>Add release notes</td></tr>
+              <tr data-status="ready"><td><span class="release-name">Soft Signals</span><small>Midnight Wave · Sample</small></td><td>Single</td><td><span class="status-pill status-ready"><i></i>Ready for review</span></td><td>Preview checklist</td></tr>
+            </tbody></table></div>
+            <p class="empty-state" id="releaseEmpty" hidden>No sample releases match this filter.</p>
+          </div>
+          <div class="dash-card submission-card">
+            <div class="card-head"><div><p class="overline">INTERFACE CONCEPT</p><h4>Release submission</h4></div><span class="status-pill status-disabled"><i></i>Not connected</span></div>
+            <p class="card-description">A future submission flow could guide artists through release details. This example does not accept or save information.</p>
+            <div class="submission-fields" aria-label="Illustrative release fields; not an active form"><div><span>Release title</span><b>Example title</b></div><div><span>Release type</span><b>Single · sample</b></div><div><span>Artwork / audio</span><b>No upload available</b></div></div>
+            <button class="button button-small preview-action" type="button" data-notice="Submission is a preview only. Nothing was submitted or saved.">Preview submission flow <span aria-hidden="true">↗</span></button>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div class="dashboard-panel" id="label-dashboard" data-panel="label"><aside class="dash-sidebar"><div class="dash-brand">SF</div><a class="active" href="#label-dashboard">◫ Overview</a><a href="#labels">♫ Releases</a><a href="#catalog-preview">▤ Roster</a></aside><div class="dash-main"><div class="dash-heading"><div><small>LABEL DASHBOARD</small><h3>Roster overview</h3></div></div><div class="metric-grid"><article><small>Artists</small><b>12</b><span>On roster</span></article><article><small>In review</small><b>5</b><span>Across releases</span></article></div></div></div>
+      <section class="dashboard-panel" id="label-panel" role="tabpanel" aria-labelledby="label-tab" data-panel="label" tabindex="0" hidden>
+        <aside class="dash-sidebar"><a class="dash-logo" href="#workspace" aria-label="SoundFlow preview"><span class="brand-mark">S<span>F</span></span></a><p class="sidebar-label">LABEL SPACE · DEMO</p><a class="sidebar-link is-current" href="#label-panel"><span aria-hidden="true">▦</span>Overview</a><a class="sidebar-link" href="#roster-management"><span aria-hidden="true">♧</span>Artist roster</a><a class="sidebar-link" href="#release-preview"><span aria-hidden="true">♫</span>Release queue</a><a class="sidebar-link" href="#support"><span aria-hidden="true">?</span>Support</a><div class="sidebar-preview-note">Preview workspace<br><b>Sample data only</b></div></aside>
+        <div class="dash-main">
+          <div class="dash-topline"><div><p class="overline">LABEL WORKSPACE · CONCEPT</p><h3>Label overview</h3></div><span class="demo-tag">FICTIONAL EXAMPLE</span></div>
+          <div class="welcome-banner label-welcome"><div><p class="overline">ROSTER & RELEASES</p><h4>See the whole picture.</h4><p>Example screens for a label team coordinating a sample roster.</p></div><span class="welcome-mark" aria-hidden="true">◈</span></div>
+          <div class="metric-grid"><article class="metric-card"><span class="metric-label">Roster entries</span><b>03</b><small>Fictional examples</small></article><article class="metric-card"><span class="metric-label">Release queue</span><b>04</b><small>Sample items only</small></article><article class="metric-card"><span class="metric-label">Awaiting review</span><b>01</b><small>Not live activity</small></article></div>
+          <div class="dash-card" id="roster-management"><div class="card-head"><div><p class="overline">ROSTER MANAGEMENT CONCEPT</p><h4>Artist roster</h4></div><button class="button button-small preview-action" type="button" data-notice="Roster management is a static preview; no artists can be added.">Roster actions <span aria-hidden="true">↗</span></button></div>
+            <div class="table-wrap"><table><caption class="visually-hidden">Fictional artist roster examples</caption><thead><tr><th scope="col">Artist</th><th scope="col">Sample catalog</th><th scope="col">Queue</th><th scope="col">Relationship</th></tr></thead><tbody><tr><td><span class="release-name">Midnight Wave</span><small>Fictional artist</small></td><td>2 sample releases</td><td>1 draft</td><td><span class="status-pill status-ready"><i></i>Example</span></td></tr><tr><td><span class="release-name">Leona Vale</span><small>Fictional artist</small></td><td>1 sample release</td><td>1 in review</td><td><span class="status-pill status-ready"><i></i>Example</span></td></tr><tr><td><span class="release-name">Echo Kin</span><small>Fictional artist</small></td><td>No sample releases</td><td>—</td><td><span class="status-pill status-disabled"><i></i>Concept</span></td></tr></tbody></table></div>
+          </div>
+          <div class="dash-card"><div class="card-head"><div><p class="overline">RELEASE OPERATIONS</p><h4>Queue at a glance</h4></div></div><div class="queue-list"><div><span class="queue-icon" aria-hidden="true">♫</span><span><b>After Hours</b><small>Midnight Wave · fictional single</small></span><span class="status-pill status-review"><i></i>Review</span></div><div><span class="queue-icon queue-violet" aria-hidden="true">♫</span><span><b>Glass Garden</b><small>Leona Vale · fictional EP</small></span><span class="status-pill status-draft"><i></i>Draft</span></div></div></div>
+        </div>
+      </section>
 
-      <div class="dashboard-panel" id="admin-dashboard" data-panel="admin"><aside class="dash-sidebar"><div class="dash-brand">SF</div><a class="active" href="#admin-dashboard">◫ Overview</a><a href="#release-table">♫ Queue</a><a href="#catalog-preview">▤ Catalog</a></aside><div class="dash-main"><div class="dash-heading"><div><small>ADMIN DASHBOARD</small><h3>Review queue</h3></div></div><div class="metric-grid"><article><small>Pending</small><b>7</b><span>Sample items</span></article><article><small>Approved</small><b>18</b><span>Sample items</span></article></div></div></div>
+      <section class="dashboard-panel" id="admin-panel" role="tabpanel" aria-labelledby="admin-tab" data-panel="admin" tabindex="0" hidden>
+        <aside class="dash-sidebar"><a class="dash-logo" href="#workspace" aria-label="SoundFlow preview"><span class="brand-mark">S<span>F</span></span></a><p class="sidebar-label">ADMIN VIEW · DEMO</p><a class="sidebar-link is-current" href="#admin-panel"><span aria-hidden="true">▦</span>Overview</a><a class="sidebar-link" href="#admin-queue"><span aria-hidden="true">▤</span>Review queue</a><a class="sidebar-link" href="#support"><span aria-hidden="true">?</span>Support</a><div class="sidebar-preview-note">Not an admin tool<br><b>Interface concept only</b></div></aside>
+        <div class="dash-main">
+          <div class="dash-topline"><div><p class="overline">REVIEW INTERFACE · CONCEPT</p><h3>Admin overview</h3></div><span class="demo-tag">NOT OPERATIONAL</span></div>
+          <div class="notice-banner"><span class="notice-symbol" aria-hidden="true">i</span><p><b>Preview, not an admin system.</b> This screen uses fictional queue examples and cannot approve, reject, or change any account or release.</p></div>
+          <div class="metric-grid"><article class="metric-card"><span class="metric-label">Sample queue</span><b>02</b><small>Illustrative items</small></article><article class="metric-card"><span class="metric-label">Needs attention</span><b>01</b><small>Fictional status</small></article><article class="metric-card"><span class="metric-label">Open support</span><b>01</b><small>Example ticket</small></article></div>
+          <div class="dash-card" id="admin-queue"><div class="card-head"><div><p class="overline">SAMPLE REVIEW QUEUE</p><h4>Items for consideration</h4></div><span class="status-pill status-disabled"><i></i>Preview only</span></div><div class="review-item"><span class="review-mark" aria-hidden="true">♫</span><span><b>After Hours</b><small>Fictional artist · Example single · Metadata check</small></span><button class="icon-action" type="button" aria-label="Show preview notice" data-notice="Admin review actions are not available in this static preview.">⋯</button></div><div class="review-item"><span class="review-mark mark-violet" aria-hidden="true">♫</span><span><b>Glass Garden</b><small>Fictional artist · Example EP · Draft review</small></span><button class="icon-action" type="button" aria-label="Show preview notice" data-notice="Admin review actions are not available in this static preview.">⋯</button></div></div>
+        </div>
+      </section>
     </section>
 
-    <section class="section status-section" id="catalog-preview"><div class="section-heading"><div class="eyebrow">RELEASE MANAGEMENT</div><h2>Every stage,<br>visible at a glance.</h2></div><div class="status-list"><span>Draft</span><span>Under Review</span><span>Approved</span><span>Rejected</span><span>Delivered</span><span>Live</span></div></section>
+    <section class="section-shell operations-section" id="notifications" aria-labelledby="operations-title">
+      <div class="section-heading"><p class="eyebrow">THE SUPPORTING DETAILS</p><h2 id="operations-title">Updates, help,<br>and the next step.</h2><p class="section-intro">Notification and support interfaces are design examples only. No messages are delivered and no tickets are submitted.</p></div>
+      <div class="operations-grid">
+        <article class="ops-card"><div class="ops-card-head"><span class="ops-icon" aria-hidden="true">◉</span><span class="demo-tag">SAMPLE</span></div><p class="overline">NOTIFICATION CENTER</p><h3>Helpful updates, in context.</h3><div class="notification-sample"><span class="notification-dot" aria-hidden="true"></span><div><b>Review note added</b><p>Sample update for “After Hours”. Fictional content.</p><small>Example notification · Not sent</small></div></div><button class="inline-button preview-action" type="button" data-notice="Notifications are illustrative and are not connected to a service.">Explore notification concept <span aria-hidden="true">→</span></button></article>
+        <article class="ops-card" id="support"><div class="ops-card-head"><span class="ops-icon ops-icon-violet" aria-hidden="true">?</span><span class="demo-tag">SAMPLE</span></div><p class="overline">SUPPORT TICKET CONCEPT</p><h3>A clear place to ask for help.</h3><div class="ticket-sample"><div><span class="ticket-state">Example · Open</span><b>Release details checklist</b><small>Fictional preview ticket · No message stored</small></div><span class="ticket-chevron" aria-hidden="true">↗</span></div><button class="inline-button preview-action" type="button" data-notice="Support tickets are not submitted or stored in this static preview.">View support concept <span aria-hidden="true">→</span></button></article>
+      </div>
+    </section>
 
-    <section class="section plans-section" id="plans"><div class="section-heading centered"><div class="eyebrow">PLAN CONCEPTS</div><h2>Choose how you work.</h2><p>These are proposals only and are not available for purchase.</p></div></section>
+    <section class="status-section" id="release-management" aria-labelledby="status-title">
+      <div class="section-shell status-layout"><div><p class="eyebrow">RELEASE MANAGEMENT</p><h2 id="status-title">See the stage.<br>Plan the next move.</h2><p class="section-intro">Possible workflow labels shown for illustration. SoundFlow is not currently reviewing, delivering, or tracking real music.</p></div><div class="status-flow" aria-label="Illustrative release statuses"><div><span class="flow-number">01</span><b>Draft</b><small>Organize details</small></div><i aria-hidden="true">→</i><div><span class="flow-number">02</span><b>In review</b><small>Check the brief</small></div><i aria-hidden="true">→</i><div><span class="flow-number">03</span><b>Ready</b><small>Next step visible</small></div><i aria-hidden="true">→</i><div><span class="flow-number flow-muted">04</span><b>Future delivery</b><small>Not available</small></div></div></div>
+    </section>
 
-    <section class="access-section" id="access"><div class="access-box"><div class="eyebrow">PRIVATE WORKSPACE</div><h2>Account access is<br>not enabled yet.</h2><p>Public registration, passwords and account management are not connected in this preview.</p></div></section>
+    <section class="section-shell plans-section" id="plans" aria-labelledby="plans-title">
+      <div class="section-heading centered"><p class="eyebrow">PROPOSED PLANS</p><h2 id="plans-title">A starting point,<br>not a price list.</h2><p class="section-intro">These plan tiers are product concepts. No prices, subscriptions, payments, or plans are currently offered.</p></div>
+      <div class="plans-grid"><article class="plan-card"><p class="overline">ARTIST · CONCEPT</p><h3>Independent</h3><p class="plan-description">A focused home for an individual release workflow.</p><ul><li>Release preparation view</li><li>Catalog organization concept</li><li>Checklist and status examples</li></ul><span class="plan-label">Proposed feature set</span></article><article class="plan-card plan-featured"><span class="plan-ribbon">PROPOSED</span><p class="overline">TEAM · CONCEPT</p><h3>Label workspace</h3><p class="plan-description">A shared roster and release queue for a small team.</p><ul><li>Roster management concept</li><li>Team review queue concept</li><li>Support and update examples</li></ul><span class="plan-label">No price or checkout</span></article><article class="plan-card"><p class="overline">FUTURE · CONCEPT</p><h3>Growing catalog</h3><p class="plan-description">Ideas for teams coordinating more release activity.</p><ul><li>Expanded organization ideas</li><li>Workflow visibility concept</li><li>Future integrations not available</li></ul><span class="plan-label">Not currently available</span></article></div>
+    </section>
+
+    <section class="access-section" id="preview-note" aria-labelledby="access-title"><div class="section-shell access-box"><div class="access-icon" aria-hidden="true">✳</div><div><p class="eyebrow">STATIC PREVIEW</p><h2 id="access-title">A product direction,<br>not a live platform.</h2><p>This website is a frontend concept only. Sign-in, registration, data storage, payments, uploads, music delivery, royalties, and analytics are not available. Please don’t enter personal, payment, password, or unreleased music information.</p></div><a class="button button-secondary" href="#home">Back to top <span aria-hidden="true">↑</span></a></div></section>
   </main>
 
-  <footer class="footer"><a class="brand" href="#home"><span class="brand-mark">S<span>F</span></span><span class="brand-name">SOUNDFLOW</span></a><p>Independent music release preparation.</p><span id="year"></span></footer>
-  <script src="app.js"></script>
+  <div class="toast" id="previewToast" role="status" aria-live="polite" hidden></div>
+  <footer class="site-footer"><div class="footer-inner"><a class="brand" href="#home" aria-label="SoundFlow home"><span class="brand-mark" aria-hidden="true">S<span>F</span></span><span class="brand-name">SOUNDFLOW</span></a><p>Independent music release preparation · static interface preview</p><a href="#preview-note">What this preview is—and isn’t</a></div><p class="footer-bottom">© <span id="year">2026</span> SoundFlow preview. No account or distribution services are connected.</p></footer>
 </body>
 </html>
